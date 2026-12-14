@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный список покупок — добавляйте товары, отмечайте покупки и следите за прогрессом.">
+  <title>Мой список покупок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Мой список покупок — главная">
+        <span class="brand-mark" aria-hidden="true">🛒</span>
+        <span>покупки</span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Всё под контролем</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">ПЛАНИРУЙ ПРОЩЕ</p>
+          <h1>Список покупок</h1>
+          <p class="intro-text">Добавляй нужное, отмечай купленное и ничего не забывай.</p>
+        </div>
+        <div class="intro-illustration" aria-hidden="true">
+          <img src="images/shopping-illustration.jpg" alt="Пакет с продуктами для покупок">
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Статистика списка">
+        <article class="stat-card stat-total">
+          <span class="stat-icon">▤</span>
+          <div><span class="stat-label">Всего товаров</span><strong id="totalCount">0</strong></div>
+        </article>
+        <article class="stat-card stat-bought">
+          <span class="stat-icon">✓</span>
+          <div><span class="stat-label">Куплено</span><strong id="boughtCount">0</strong></div>
+        </article>
+        <article class="stat-card stat-left">
+          <span class="stat-icon">◷</span>
+          <div><span class="stat-label">Осталось купить</span><strong id="remainingCount">0</strong></div>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ТВОЙ ПЛАН</p>
+            <h2>Что нужно купить?</h2>
+          </div>
+          <span class="list-date" id="currentDate"></span>
+        </div>
+
+        <form class="add-form" id="addForm" novalidate>
+          <div class="field-group name-field">
+            <label for="itemName">Название товара</label>
+            <input id="itemName" name="itemName" type="text" maxlength="60"
+                   placeholder="Например, молоко" autocomplete="off">
+          </div>
+          <div class="field-group category-field">
+            <label for="itemCategory">Категория</label>
+            <select id="itemCategory" name="itemCategory">
+              <option value="Продукты">🥑 Продукты</option>
+              <option value="Для дома">🏠 Для дома</option>
+              <option value="Красота">✨ Красота</option>
+              <option value="Другое">📦 Другое</option>
+            </select>
+          </div>
+          <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Добавить</button>
+        </form>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+        <div class="list-toolbar">
+          <div>
+            <h2 class="list-title">Мои товары <span id="visibleCount">0</span></h2>
+            <p class="list-subtitle">Отмечай товары по мере покупок</p>
+          </div>
+          <div class="filters" role="group" aria-label="Фильтр товаров">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter-button" type="button" data-filter="todo" aria-pressed="false">Купить</button>
+            <button class="filter-button" type="button" data-filter="bought" aria-pressed="false">Куплено</button>
+          </div>
+        </div>
+
+        <ul class="shopping-list" id="shoppingList" aria-label="Список покупок"></ul>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🧺</div>
+          <h3 id="emptyTitle">Пока здесь пусто</h3>
+          <p id="emptyText">Добавь первый товар — и список начнёт заполняться.</p>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-info">
+            <span>Прогресс покупок</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Маленький шаг к большим покупкам ✨</span>
+        <span>Список покупок · Практическая работа № 9</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
