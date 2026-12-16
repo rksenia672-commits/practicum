@@ -5,9 +5,10 @@ import pool from './db/database.js';
 dotenv.config();
 
 const PORT = Number(process.env.PORT || 3000);
+const HOST = '0.0.0.0';
 
-const server = app.listen(PORT, () => {
-  console.log(`StudyPlan API запущен: http://localhost:${PORT}`);
+const server = app.listen(PORT, HOST, () => {
+  console.log(`StudyPlan API запущен на ${HOST}:${PORT}`);
 });
 
 async function shutdown() {
