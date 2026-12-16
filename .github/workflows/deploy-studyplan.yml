@@ -36,7 +36,7 @@ jobs:
       - name: Build Lab 10
         working-directory: lab-10
         run: |
-          npm ci
+          npm install
           npm run build
 
       - name: Build Lab 11 frontend
