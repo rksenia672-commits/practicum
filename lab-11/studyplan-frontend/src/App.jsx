@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   LayoutDashboard, CalendarDays, BookOpen, GraduationCap, Users, BarChart3,
@@ -6,7 +7,7 @@ import {
   Sparkles, CalendarCheck, AlertCircle, RefreshCw
 } from 'lucide-react';
 
-const API = '/api';
+const API = 'https://studyplan-api-q12t.onrender.com/api';
 const today = new Date();
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const ruDate = (d) => new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(d);
@@ -47,6 +48,7 @@ function App(){
     if(!response.ok) throw new Error(data?.error || data?.message || `Ошибка запроса (${response.status})`);
     return data;
   }
+
   async function loadAll(){
     setLoading(true); setApiError('');
     try{
@@ -57,6 +59,7 @@ function App(){
     }catch(e){ setApiError(e.message || 'Не удалось подключиться к серверу'); }
     finally{setLoading(false);}
   }
+
   useEffect(()=>{loadAll();},[]);
 
   const dayLessons = useMemo(()=>lessons.filter(l=>String(l.lesson_date).slice(0,10)===iso(selectedDate)).sort((a,b)=>time(a.start_time).localeCompare(time(b.start_time))),[lessons,selectedDate]);
@@ -76,16 +79,19 @@ function App(){
       setModal(false);setEditing(null);await loadAll();notify(editing?'Изменения сохранены':'Занятие добавлено в расписание');
     }catch(e){notify(`Не удалось сохранить: ${e.message}`);}
   }
+
   async function changeStatus(lesson){
     const next=lesson.status==='Выполнено'?'Предстоит':'Выполнено';
     try{await request(`/lessons/${lesson.id}/status`,{method:'PATCH',body:JSON.stringify({status:next})});await loadAll();notify('Статус занятия обновлён');}
     catch(e){notify(`Ошибка: ${e.message}`);}
   }
+
   async function deleteLesson(id){
     if(!window.confirm('Удалить это занятие?')) return;
     try{await request(`/lessons/${id}`,{method:'DELETE'});await loadAll();notify('Занятие удалено');}
     catch(e){notify(`Ошибка удаления: ${e.message}`);}
   }
+
   const openEdit=(lesson)=>{setEditing(lesson);setModal(true);};
   const openAdd=()=>{setEditing(null);setModal(true);};
 
@@ -100,7 +106,7 @@ function App(){
     <main className="main-area">
       <header className="topbar"><button className="hamburger" onClick={()=>setMobileNav(true)}><Menu/></button><div className="crumb">Рабочее пространство <span>/</span> <b>{nav.find(n=>n.id===page)?.label||'Обзор'}</b></div><div className="top-actions"><label className="global-search"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск занятий..."/><kbd>⌘ K</kbd></label><button className="icon-btn" title="Обновить данные" onClick={loadAll}><RefreshCw size={18}/></button><button className="icon-btn notification" title="Уведомления"><Bell size={18}/><i/></button><div className="top-avatar">К</div></div></header>
       <div className="content">
-        {apiError&&<div className="error-banner"><AlertCircle size={18}/><div><b>Не удалось загрузить данные</b><span>{apiError}. Проверь, что сервер запущен на localhost:3000.</span></div><button onClick={loadAll}>Повторить</button></div>}
+        {apiError&&<div className="error-banner"><AlertCircle size={18}/><div><b>Не удалось загрузить данные</b><span>{apiError}. Проверь подключение к серверу StudyPlan.</span></div><button onClick={loadAll}>Повторить</button></div>}
         {page==='overview'&&<>
           <div className="welcome-row"><div><div className="eyebrow">ТВОЙ УЧЕБНЫЙ ПРОЦЕСС</div><h1>Добро пожаловать! <span className="wave">✦</span></h1><p>Вот что происходит с твоей учёбой сегодня.</p></div><button className="primary-btn" onClick={openAdd}><Plus size={18}/> Добавить занятие</button></div>
           <div className="stats-grid">
