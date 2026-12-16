@@ -1,12 +1,13 @@
 
-name: Deploy StudyPlan
+name: Deploy StudyPlan and Labs
 
 on:
   push:
     branches:
       - main
     paths:
-      - 'lab-10/**'
+      - 'lab-*/**'
+      - 'лаборатория-*/**'
       - '.github/workflows/deploy-studyplan.yml'
   workflow_dispatch:
 
@@ -35,14 +36,24 @@ jobs:
         working-directory: lab-10
         run: npm install
 
-      - name: Build
+      - name: Build StudyPlan
         working-directory: lab-10
         run: npm run build
+
+      - name: Prepare all projects
+        run: |
+          mkdir -p _site
+          for dir in lab-* лаборатория-*; do
+            if [ -d "$dir" ]; then
+              cp -R "$dir" _site/
+            fi
+          done
+          cp -R lab-10/dist/. _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: lab-10/dist
+          path: _site
 
   deploy:
     environment:
