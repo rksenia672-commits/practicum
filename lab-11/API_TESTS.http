@@ -1,0 +1,68 @@
+### StudyPlan API — ручная проверка (REST Client / VS Code)
+@baseUrl = http://localhost:3000
+@lessonId = 999999
+
+### Проверка сервера
+GET {{baseUrl}}/
+
+### Проверка соединения с PostgreSQL
+GET {{baseUrl}}/api/health
+
+### Список предметов
+GET {{baseUrl}}/api/subjects
+
+### Список преподавателей
+GET {{baseUrl}}/api/teachers
+
+### Расписание на дату
+GET {{baseUrl}}/api/lessons?date=2026-12-16
+
+### Фильтр по статусу
+GET {{baseUrl}}/api/lessons?status=Предстоит
+
+### Статистика за день
+GET {{baseUrl}}/api/lessons/stats/daily?date=2026-12-16
+
+### Получение занятия по ID (замените 999999 на существующий ID)
+GET {{baseUrl}}/api/lessons/{{lessonId}}
+
+### Добавление тестового занятия
+POST {{baseUrl}}/api/lessons
+Content-Type: application/json
+
+{
+  "title": "Тестовое занятие API",
+  "lesson_date": "2026-12-17",
+  "start_time": "17:00",
+  "end_time": "18:00",
+  "description": "Проверка создания записи",
+  "classroom": "Тестовая аудитория",
+  "subject_id": 1,
+  "teacher_id": 1,
+  "status": "Предстоит"
+}
+
+### Изменение статуса занятия (подставьте ID созданной записи)
+PATCH {{baseUrl}}/api/lessons/{{lessonId}}/status
+Content-Type: application/json
+
+{
+  "status": "Выполнено"
+}
+
+### Изменение занятия
+PUT {{baseUrl}}/api/lessons/{{lessonId}}
+Content-Type: application/json
+
+{
+  "title": "Обновлённое тестовое занятие",
+  "lesson_date": "2026-12-17",
+  "start_time": "17:00",
+  "end_time": "18:15",
+  "subject_id": 1,
+  "teacher_id": 1,
+  "status": "Предстоит"
+}
+
+### Удаление тестовой записи — выполняйте только для созданного тестового занятия
+DELETE {{baseUrl}}/api/lessons/{{lessonId}}

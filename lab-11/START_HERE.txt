@@ -1,0 +1,28 @@
+StudyPlan — лабораторная работа №11, вариант 2
+
+1. Откройте pgAdmin 4 и подключитесь к серверу PostgreSQL 18.
+2. В дереве слева нажмите правой кнопкой на Databases -> Create -> Database...
+3. В поле Database введите studyplan и нажмите Save.
+4. Выберите Databases -> studyplan, нажмите Tools -> Query Tool.
+5. В Query Tool откройте файл sql/setup.sql (кнопка Open File), нажмите Execute (▶).
+6. Откройте sql/verify.sql в Query Tool и выполните. Ожидаемые количества:
+   subjects = 9, teachers = 12, lessons = 299;
+   lessons_with_broken_links = 0.
+7. В папке lab-11 скопируйте .env.example в .env.
+8. Откройте .env и укажите пароль PostgreSQL, который задавали при установке:
+   DB_PASSWORD=ВАШ_ПАРОЛЬ
+9. Откройте терминал в папке lab-11 и выполните:
+   npm install
+   npm run dev
+10. Откройте в браузере http://localhost:3000/api/health
+    Ожидаемый ответ: {"status":"ok","database":"connected"}
+
+Проверочные адреса:
+http://localhost:3000/
+http://localhost:3000/api/subjects
+http://localhost:3000/api/teachers
+http://localhost:3000/api/lessons
+http://localhost:3000/api/lessons?date=2026-12-16
+http://localhost:3000/api/lessons/stats/daily?date=2026-12-16
+
+Важно: пароль БД вводится только в локальный .env. Не отправляйте его мне и не загружайте .env в GitHub.
