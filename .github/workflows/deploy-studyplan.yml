@@ -23,6 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Get source
         uses: actions/checkout@v4
@@ -32,13 +33,17 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
+      - name: Build Lab 10
         working-directory: lab-10
-        run: npm install
+        run: |
+          npm ci
+          npm run build
 
-      - name: Build StudyPlan
-        working-directory: lab-10
-        run: npm run build
+      - name: Build Lab 11 frontend
+        working-directory: lab-11/studyplan-frontend
+        run: |
+          npm ci
+          npm run build
 
       - name: Prepare all projects
         run: |
@@ -49,6 +54,8 @@ jobs:
             fi
           done
           cp -R lab-10/dist/. _site/
+          mkdir -p _site/lab-11
+          cp -R lab-11/studyplan-frontend/dist/. _site/lab-11/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -61,6 +68,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
