@@ -1,3 +1,4 @@
+
 import dotenv from 'dotenv';
 import app from './app.js';
 import pool from './db/database.js';
