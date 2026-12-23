@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>TaskFlow — управление задачами</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">✓</span><span>task<span class="brand-accent">flow</span></span></a>
+    <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <button class="nav-item active" data-filter="all"><span>▦</span> Все задачи <b id="nav-total">0</b></button>
+    <button class="nav-item" data-filter="todo"><span>◷</span> К выполнению</button>
+    <button class="nav-item" data-filter="in-progress"><span>◉</span> В работе</button>
+    <button class="nav-item" data-filter="done"><span>✓</span> Выполнено</button>
+    <div class="side-label category-label">КАТЕГОРИИ <button id="add-category" title="Добавить категорию">＋</button></div>
+    <div id="category-list" class="category-list"></div>
+    <div class="sidebar-bottom"><div class="avatar">К</div><div><strong>Моё пространство</strong><small>Личный планировщик</small></div><span class="more">•••</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="crumb">Рабочее пространство <span>/</span> <b>Задачи</b></div><div class="top-actions"><span class="today" id="today-label"></span><div class="profile">К</div></div></header>
+    <section class="welcome">
+      <div><div class="eyebrow"><span class="live-dot"></span> ВАШ ПЛАН НА СЕГОДНЯ</div><h1>Держите фокус<br><span>на главном.</span></h1><p>Небольшие шаги каждый день приводят к большим результатам.</p></div>
+      <div class="welcome-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="check-card"><span>✓</span><div><b>Всё под контролем</b><small>Ваш день становится продуктивнее</small></div></div><div class="sparkle">✳</div></div>
+    </section>
+    <section class="stats">
+      <article class="stat-card"><div class="stat-top"><span>Всего задач</span><span class="stat-icon purple">▦</span></div><strong id="stat-total">0</strong><small>В вашем списке</small></article>
+      <article class="stat-card"><div class="stat-top"><span>К выполнению</span><span class="stat-icon gray">◷</span></div><strong id="stat-todo">0</strong><small>Ждут вашего внимания</small></article>
+      <article class="stat-card"><div class="stat-top"><span>В процессе</span><span class="stat-icon blue">◉</span></div><strong id="stat-progress">0</strong><small>Уже в работе</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Завершено</span><span class="stat-icon green">✓</span></div><strong id="stat-done">0</strong><small>Отличный результат!</small></article>
+    </section>
+    <section class="tasks-section">
+      <div class="section-heading"><div><div class="eyebrow dark-eyebrow">ВАШ СПИСОК</div><h2>Мои задачи <span id="section-count">0</span></h2></div><button class="primary-btn" id="new-task"><span>＋</span> Новая задача</button></div>
+      <div class="toolbar"><div class="tabs"><button class="tab active" data-filter="all">Все</button><button class="tab" data-filter="todo">К выполнению</button><button class="tab" data-filter="in-progress">В работе</button><button class="tab" data-filter="done">Готово</button></div><label class="search"><span>⌕</span><input id="search" placeholder="Найти задачу..."></label></div>
+      <div class="task-list" id="task-list"><div class="loading">Загружаем задачи…</div></div>
+    </section>
+    <footer>TaskFlow <span>·</span> Практическая работа №12 · Flask + PostgreSQL</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="task-modal">
+ <form class="modal" id="task-form">
+  <div class="modal-head"><div><div class="eyebrow dark-eyebrow">ЗАПОЛНИТЕ ДЕТАЛИ</div><h2 id="modal-title">Новая задача</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+  <label class="field">Название задачи<input id="task-title" maxlength="160" placeholder="Например, подготовить презентацию" required></label>
+  <label class="field">Описание<textarea id="task-description" rows="3" placeholder="Добавьте подробности, если нужно..."></textarea></label>
+  <div class="field-grid"><label class="field">Категория<select id="task-category" required></select></label><label class="field">Статус<select id="task-status" required></select></label></div>
+  <div class="field-grid"><label class="field">Приоритет<select id="task-priority"><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></label><label class="field">Срок выполнения<input id="task-date" type="date"></label></div>
+  <div class="modal-actions"><button type="button" class="secondary-btn" data-close>Отмена</button><button class="primary-btn" type="submit">Сохранить задачу</button></div>
+  <p class="form-error" id="form-error"></p>
+ </form>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
