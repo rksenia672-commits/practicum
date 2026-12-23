@@ -1,1 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7566df">
+  <meta name="description" content="HabitFlow — твой удобный трекер полезных привычек.">
+  <title>HabitFlow — трекер привычек</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="HabitFlow — главная">
+        <span class="brand-mark">h</span><span>habit<span class="brand-light">flow</span></span>
+      </a>
+      <div class="side-label">МЕНЮ</div>
+      <nav class="side-nav" aria-label="Основная навигация">
+        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span> Обзор</button>
+        <button class="nav-link" data-view="habits"><span class="nav-icon">◷</span> Мои привычки</button>
+        <button class="nav-link" data-view="stats"><span class="nav-icon">▥</span> Статистика</button>
+      </nav>
+      <div class="sidebar-tip">
+        <div class="tip-spark">✦</div>
+        <strong>Маленькие шаги — большие перемены</strong>
+        <p>Не стремись к идеалу. Просто продолжай.</p>
+      </div>
+      <div class="profile-mini"><div class="avatar">☺</div><div><strong>Мой профиль</strong><span>Каждый день лучше</span></div><span class="profile-dots">•••</span></div>
+    </aside>
 
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">h</span> habit<span class="brand-light">flow</span></div>
+        <div class="topbar-date" id="todayLong">Сегодня</div>
+        <div class="top-actions"><span class="offline-pill" id="connectionStatus"><i></i> Онлайн</span><button class="icon-button" id="installBtn" hidden title="Установить приложение">⇩</button><div class="top-avatar">К</div></div>
+      </header>
+
+      <section class="greeting-row">
+        <div><p class="eyebrow">ТВОЙ ПРОГРЕСС НАЧИНАЕТСЯ ЗДЕСЬ</p><h1>Привет! <span class="wave">✦</span></h1><p class="subtitle">Каждый маленький шаг приближает тебя к большой цели.</p></div>
+        <div class="date-chip"><span>☀</span><div><strong id="todayShort">Сегодня</strong><small>Новый день — новый шанс</small></div></div>
+      </section>
+
+      <section class="overview-grid" aria-label="Сводка прогресса">
+        <article class="progress-card">
+          <div class="card-heading"><div><span class="eyebrow light-eyebrow">ЕЖЕДНЕВНЫЙ ПРОГРЕСС</span><h2>Ты молодец!</h2></div><span class="sparkle">✦</span></div>
+          <div class="progress-content"><div class="ring-wrap"><svg class="progress-ring" viewBox="0 0 120 120" aria-label="Процент выполнения"><circle class="ring-track" cx="60" cy="60" r="49"></circle><circle class="ring-value" id="progressCircle" cx="60" cy="60" r="49"></circle></svg><div class="ring-label"><strong id="progressPercent">0%</strong><span>выполнено</span></div></div><div class="progress-copy"><strong id="progressFraction">0 из 0</strong><span>привычек выполнено сегодня</span><div class="progress-message" id="progressMessage">Самое время начать ✨</div></div></div>
+          <div class="progress-footer"><span>Продолжай в том же духе!</span><span>✧</span></div>
+        </article>
+        <article class="stat-card streak-card"><div class="stat-top"><span class="stat-icon flame">♨</span><span class="stat-caption">ТВОЯ СЕРИЯ</span></div><div class="stat-number"><strong id="bestStreak">0</strong><span>дней</span></div><p>Лучшая серия выполнения</p><div class="streak-decoration">✦ ✧ ✦</div></article>
+        <article class="stat-card total-card"><div class="stat-top"><span class="stat-icon purple-icon">✿</span><span class="stat-caption">ПРИВЫЧКИ</span></div><div class="stat-number"><strong id="totalHabits">0</strong><span>активных</span></div><p>Ты строишь свою систему</p><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="habits-panel panel" id="habitPanel">
+          <div class="section-heading"><div><p class="eyebrow">ТВОЙ ПЛАН</p><h2>Привычки на сегодня</h2></div><button class="primary-button" id="addHabitBtn"><span>＋</span> Добавить</button></div>
+          <div class="filter-row" role="group" aria-label="Фильтр привычек"><button class="filter-chip selected" data-filter="all">Все <span id="allCount">0</span></button><button class="filter-chip" data-filter="active">В процессе <span id="activeCount">0</span></button><button class="filter-chip" data-filter="done">Выполнено <span id="doneCount">0</span></button></div>
+          <div class="habit-list" id="habitList" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden><div class="empty-illustration">✿</div><h3>Пока здесь пусто</h3><p>Добавь первую привычку и начни менять свою жизнь к лучшему.</p><button class="primary-button" id="emptyAddBtn">＋ Добавить привычку</button></div>
+        </div>
+
+        <aside class="right-column">
+          <section class="panel week-panel"><div class="section-heading compact"><div><p class="eyebrow">ТВОЯ АКТИВНОСТЬ</p><h2>Эта неделя</h2></div><span class="calendar-icon">▦</span></div><div class="week-days" id="weekDays"></div><div class="week-summary"><span class="week-dot"></span><span id="weekSummary">Отмечай привычки каждый день</span></div></section>
+          <section class="quote-card"><div class="quote-mark">“</div><p>Успех — это сумма маленьких усилий, повторяемых изо дня в день.</p><span>— Роберт Кольер</span><div class="quote-flower">✿</div></section>
+        </aside>
+      </section>
+
+      <section class="panel stats-section" id="statsPanel"><div class="section-heading"><div><p class="eyebrow">НЕБОЛЬШИЕ ПОБЕДЫ</p><h2>Твоя статистика</h2></div><span class="stats-period">Последние 7 дней</span></div><div class="stats-chart" id="statsChart"></div><div class="stats-bottom"><div><span class="stats-dot lavender"></span><span>Выполненные привычки</span></div><strong id="weeklyTotal">0 выполнений</strong></div></section>
+      <footer class="footer"><span>habit<span class="brand-light">flow</span> <span class="footer-dot">·</span> твой путь к лучшей версии себя</span><span>Данные хранятся на твоём устройстве</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Мобильная навигация"><button class="active" data-view="home"><span>⌂</span>Главная</button><button data-view="habits"><span>◷</span>Привычки</button><button data-view="stats"><span>▥</span>Статистика</button></nav>
+
+  <div class="modal-backdrop" id="habitModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">×</button><div class="modal-icon">✿</div><p class="eyebrow">НОВАЯ ПРИВЫЧКА</p><h2 id="modalTitle">Добавить привычку</h2><p class="modal-subtitle">Начни с чего-то небольшого и приятного.</p>
+      <form id="habitForm"><label for="habitName">Название привычки</label><input id="habitName" maxlength="42" placeholder="Например, читать 20 минут" required><label>Выбери значок</label><div class="emoji-picker" id="emojiPicker"><button type="button" class="emoji-option selected" data-emoji="💧">💧</button><button type="button" class="emoji-option" data-emoji="📚">📚</button><button type="button" class="emoji-option" data-emoji="🏃">🏃</button><button type="button" class="emoji-option" data-emoji="🧘">🧘</button><button type="button" class="emoji-option" data-emoji="🥗">🥗</button><button type="button" class="emoji-option" data-emoji="🌱">🌱</button><button type="button" class="emoji-option" data-emoji="✍️">✍️</button><button type="button" class="emoji-option" data-emoji="😴">😴</button></div><label for="habitCategory">Категория</label><select id="habitCategory"><option>Здоровье</option><option>Развитие</option><option>Спорт</option><option>Забота о себе</option><option>Другое</option></select><div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Отмена</button><button type="submit" class="primary-button" id="saveHabitBtn">Сохранить</button></div></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
